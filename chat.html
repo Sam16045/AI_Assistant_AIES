@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jarvis Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="chat-bg">
+<div class="chat-shell">
+<header class="chat-header">
+<a class="logo" href="/">Jarvis</a>
+<div class="header-actions">
+<button id="newsBtn" class="chip">📰 News</button>
+<button id="imgBtn" class="chip">🎨 Generate Image</button>
+</div>
+</header>
+
+
+<main id="chat" class="chat-window"></main>
+
+
+<div class="composer">
+<input id="input" class="input" placeholder="Type a message… (Shift+Enter for new line)" />
+<button id="speakBtn" class="icon-btn" title="Speak reply">🔊</button>
+<button id="sendBtn" class="send-btn">Send</button>
+</div>
+</div>
+
+
+<dialog id="imageDialog" class="dialog">
+<form method="dialog" class="dialog-inner">
+<h3>Generate Image</h3>
+<label>Prompt</label>
+<textarea id="imgPrompt" rows="3" placeholder="e.g., a futuristic city skyline at sunset, ultra realistic"></textarea>
+<label>Negative Prompt <span class="soft">(optional)</span></label>
+<input id="imgNegative" placeholder="blurry, low quality, watermark" />
+<div class="dialog-actions">
+<button value="cancel" class="btn ghost">Cancel</button>
+<button id="imgGo" class="btn primary" value="default">Generate</button>
+</div>
+</form>
+</dialog>
+
+
+<dialog id="newsDialog" class="dialog">
+<form method="dialog" class="dialog-inner">
+<h3>News Briefs</h3>
+<input id="newsQuery" placeholder="Topic (e.g., pharma outlook 2025)" />
+<div class="dialog-actions">
+<button value="cancel" class="btn ghost">Cancel</button>
+<button id="newsGo" class="btn primary" value="default">Fetch</button>
+</div>
+</form>
+</dialog>
+
+
+<script src="/chat.js"></script>
+</body>
+</html>
